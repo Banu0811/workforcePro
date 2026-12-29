@@ -1,0 +1,417 @@
+@if (currentUser) {
+  <!-- ADMIN DASHBOARD -->
+  @if (currentUser.role === 'ADMIN') {
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">WorkForce<span>Pro</span></div>
+
+        <div class="sidebar-menu">
+          <div class="menu-item active">▦ Dashboard</div>
+          <div class="menu-item">◉ Engineers</div>
+          <div class="menu-item">▤ Projects</div>
+          <div class="menu-item">◷ Timesheets</div>
+          <div class="menu-item">₹ Payments</div>
+        </div>
+
+        <div class="sidebar-user">
+          <strong>{{ currentUser.name }}</strong>
+          <small>Administrator</small>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <div>
+            <h2>Dashboard</h2>
+            <p>Workforce overview and activity</p>
+          </div>
+
+          <button class="logout-button" (click)="logout()">Sign out</button>
+        </header>
+
+        @if (dashboardLoading) {
+          <p>Loading dashboard...</p>
+        } @else if (dashboard) {
+          <!-- DASHBOARD STATISTICS -->
+          <section class="stats-grid">
+            <div class="stat-card">
+              <span>Total Engineers</span>
+              <h1>{{ dashboard.totalEngineers }}</h1>
+              <small>Active workforce</small>
+            </div>
+
+            <div class="stat-card">
+              <span>Active Projects</span>
+              <h1>{{ dashboard.activeProjects }}</h1>
+              <small>Ongoing projects</small>
+            </div>
+
+            <div class="stat-card">
+              <span>Pending Approvals</span>
+              <h1>{{ dashboard.pendingApprovals }}</h1>
+              <small>Awaiting review</small>
+            </div>
+
+            <div class="stat-card">
+              <span>Approved Labour Cost</span>
+              <h1>£{{ dashboard.approvedLabourCost | number: '1.2-2' }}</h1>
+              <small>Calculated from approved timesheets</small>
+            </div>
+          </section>
+
+          <!-- ADMIN TIMESHEET MANAGEMENT -->
+          <section class="activity-card timesheet-card">
+            <div class="section-header">
+              <div>
+                <h3>Timesheet Management</h3>
+                <p>Review and manage workforce submissions.</p>
+              </div>
+
+              <button class="btn-refresh" (click)="loadPendingTimesheets()">↻ Refresh</button>
+            </div>
+
+            @if (actionMessage) {
+              <p class="success-message">{{ actionMessage }}</p>
+            }
+
+            @if (actionError) {
+              <p class="error-message">{{ actionError }}</p>
+            }
+
+            @if (pendingTimesheets.length > 0) {
+              <div class="table-responsive">
+                <table class="timesheet-table">
+                  <thead>
+                    <tr>
+                      <th>Engineer</th>
+                      <th>Project</th>
+                      <th>Site</th>
+                      <th>Date</th>
+                      <th>Hours</th>
+                      <th>Overtime</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    @for (item of pendingTimesheets; track item.id) {
+                      <tr>
+                        <td>{{ item.engineer_name }}</td>
+                        <td>{{ item.project_name }}</td>
+                        <td>{{ item.site_name }}</td>
+                        <td>{{ item.work_date | date: 'dd-MMM-yyyy' }}</td>
+                        <td>{{ item.working_hours }}</td>
+                        <td>{{ item.overtime_hours }}</td>
+
+                        <td class="action-cell">
+                          <button
+                            class="status-badge approved review-button"
+                            [disabled]="reviewingTimesheetId === item.id"
+                            (click)="reviewTimesheet(item.id, 'APPROVED')"
+                          >
+                            Approve
+                          </button>
+
+                          <button
+                            class="status-badge rejected review-button"
+                            [disabled]="reviewingTimesheetId === item.id"
+                            (click)="reviewTimesheet(item.id, 'REJECTED')"
+                          >
+                            Reject
+                          </button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            } @else {
+              <div class="empty-state">
+                <div class="empty-icon">✓</div>
+                <h3>No pending timesheets</h3>
+                <p>All submissions have been reviewed.</p>
+              </div>
+            }
+          </section>
+        } @else {
+          <section class="activity-card">
+            <h3>Dashboard unavailable</h3>
+            <p>Unable to load dashboard information.</p>
+          </section>
+        }
+      </main>
+    </div>
+  } @else {
+    <!-- ENGINEER PORTAL -->
+
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">WorkForce<span>Pro</span></div>
+
+        <div class="sidebar-menu">
+          <div class="menu-item active">▦ My Dashboard</div>
+          <div class="menu-item">◷ My Timesheets</div>
+          <div class="menu-item">▤ My Projects</div>
+        </div>
+
+        <div class="sidebar-user">
+          <strong>{{ currentUser.name }}</strong>
+          <small>Engineer</small>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <div>
+            <h2>Engineer Portal</h2>
+            <p>Welcome back, {{ currentUser.name }}</p>
+          </div>
+
+          <button class="logout-button" (click)="logout()">Sign out</button>
+        </header>
+
+        <!-- ENGINEER DASHBOARD STATISTICS -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <span>My Projects</span>
+            <h1>{{ assignments.length }}</h1>
+            <small>Assigned projects</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Timesheets</span>
+            <h1>0</h1>
+            <small>Submitted this month</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Pending Approval</span>
+            <h1>0</h1>
+            <small>Awaiting review</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Approved Hours</span>
+            <h1>0</h1>
+            <small>Hours this month</small>
+          </div>
+        </section>
+
+        <!-- ASSIGNED PROJECTS -->
+        <section class="activity-card">
+          <div class="activity-heading">
+            <div>
+              <h3>My Assigned Projects</h3>
+              <p>Projects and sites assigned to you.</p>
+            </div>
+          </div>
+
+          @if (assignmentsLoading) {
+            <p>Loading assignments...</p>
+          } @else if (assignments.length > 0) {
+            <div class="stats-grid">
+              @for (item of assignments; track item.assignment_id) {
+                <div class="stat-card">
+                  <span>Project</span>
+                  <h3>{{ item.project_name }}</h3>
+                  <small>Site: {{ item.site_name }}</small>
+                </div>
+              }
+            </div>
+          } @else {
+            <div class="empty-state">
+              <h3>No assigned projects</h3>
+              <p>Your project assignments will appear here.</p>
+            </div>
+          }
+        </section>
+
+        <!-- TIMESHEET SUBMISSION -->
+        <section class="activity-card">
+          <div class="activity-heading">
+            <div>
+              <h3>Submit Timesheet</h3>
+            </div>
+          </div>
+
+          @if (actionMessage) {
+            <p class="success-message">{{ actionMessage }}</p>
+          }
+
+          @if (actionError) {
+            <p class="error-message">{{ actionError }}</p>
+          }
+
+          @if (assignmentsLoading) {
+            <p>Loading assigned projects...</p>
+          } @else if (assignments.length > 0) {
+            <form (ngSubmit)="submitTimesheet()">
+              <div class="form-group">
+                <label>Project and Site</label>
+
+                <select name="selectedAssignmentId" [(ngModel)]="selectedAssignmentId" required>
+                  @for (item of assignments; track item.assignment_id) {
+                    <option [ngValue]="item.assignment_id">
+                      {{ item.project_name }} - {{ item.site_name }}
+                    </option>
+                  }
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Work Date</label>
+
+                <input type="date" name="workDate" [(ngModel)]="workDate" required />
+              </div>
+
+              <div class="form-group">
+                <label>Working Hours</label>
+
+                <input
+                  type="number"
+                  name="workingHours"
+                  [(ngModel)]="workingHours"
+                  min="0.5"
+                  max="24"
+                  step="0.5"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Overtime Hours</label>
+
+                <input
+                  type="number"
+                  name="overtimeHours"
+                  [(ngModel)]="overtimeHours"
+                  min="0"
+                  max="24"
+                  step="0.5"
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Notes</label>
+
+                <textarea
+                  name="notes"
+                  [(ngModel)]="notes"
+                  placeholder="Describe the work completed..."
+                >
+                </textarea>
+              </div>
+
+              <button type="submit" class="login-button" [disabled]="submittingTimesheet">
+                {{ submittingTimesheet ? 'Submitting...' : 'Submit Timesheet' }}
+              </button>
+            </form>
+          } @else {
+            <p>No project assignments available.</p>
+          }
+        </section>
+
+        <!-- ENGINEER TIMESHEET HISTORY -->
+        <section class="activity-card timesheet-card">
+          <div class="section-header">
+            <div>
+              <h3>My Timesheet History</h3>
+              <p>Track your submissions and approval status.</p>
+            </div>
+
+            <button class="btn-refresh" (click)="loadTimesheets()" [disabled]="timesheetsLoading">
+              ↻ Refresh
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="timesheet-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Project</th>
+                  <th>Hours</th>
+                  <th>Overtime</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (item of timesheets; track item.id) {
+                  <tr>
+                    <td>{{ item.work_date | date: 'dd-MMM-yyyy' }}</td>
+                    <td>{{ item.project_name }}</td>
+                    <td>{{ item.working_hours }}</td>
+                    <td>{{ item.overtime_hours }}</td>
+
+                    <td>
+                      <span
+                        class="status-badge"
+                        [class.pending]="item.status === 'PENDING'"
+                        [class.approved]="item.status === 'APPROVED'"
+                        [class.rejected]="item.status === 'REJECTED'"
+                      >
+                        {{ item.status }}
+                      </span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  }
+} @else {
+  <!-- LOGIN SCREEN -->
+
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-brand">WorkForce<span>Pro</span></div>
+
+      <h2>Welcome Back</h2>
+      <p class="login-subtitle">Sign in to access your workforce portal.</p>
+
+      <form (ngSubmit)="login()">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <input
+            id="password"
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        @if (errorMessage) {
+          <div class="error-message">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <button type="submit" class="login-button" [disabled]="loading">
+          {{ loading ? 'Signing in...' : 'Sign In' }}
+        </button>
+      </form>
+
+      <div class="login-footer">WorkForcePro Workforce Management System</div>
+    </div>
+  </div>
+}

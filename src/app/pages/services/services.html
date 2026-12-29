@@ -1,0 +1,136 @@
+<!-- SERVICES HERO -->
+<section class="services-hero">
+  <div class="container">
+    <span class="section-kicker">WHAT WE DO</span>
+
+    <h1>
+      Infrastructure solutions<br />
+      built around <span>connectivity.</span>
+    </h1>
+
+    <p>
+      From structured cabling and fibre optics to CCTV and wireless networks, explore our
+      infrastructure and connectivity services.
+    </p>
+
+    <div class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <strong>Services</strong>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES INTRODUCTION -->
+<section class="services-intro">
+  <div class="container intro-layout">
+    <div>
+      <span class="section-kicker">OUR EXPERTISE</span>
+      <h2>Complete connectivity solutions for connected environments.</h2>
+    </div>
+
+    <p>
+      Every installation has different requirements. Our service offering covers the key
+      infrastructure needed for reliable residential and commercial connectivity.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICE GRID -->
+<section class="services-list">
+  <div class="container">
+    <div class="services-grid">
+      @for (service of services; track service.number) {
+        <article class="service-card">
+          <div class="service-image">
+            <img [src]="service.image" [alt]="service.alt" loading="lazy" />
+
+            <span class="service-number">
+              {{ service.number }}
+            </span>
+          </div>
+
+          <div class="service-content">
+            <h3>{{ service.title }}</h3>
+
+            <p class="service-description">
+              {{ service.description }}
+            </p>
+
+            <ul>
+              @for (detail of service.details; track detail) {
+                <li>
+                  <span class="check-icon">✓</span>
+                  {{ detail }}
+                </li>
+              }
+            </ul>
+
+            <a
+              routerLink="/contact"
+              [queryParams]="{ service: service.title }"
+              class="enquiry-link"
+            >
+              Enquire about this service
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS / VALUE SECTION -->
+<section class="service-value">
+  <div class="container value-layout">
+    <div>
+      <span class="section-kicker">OUR APPROACH</span>
+      <h2>Getting your infrastructure requirements right.</h2>
+
+      <p>
+        We understand that every project has its own technical requirements. Start a conversation
+        with us to discuss the services and solutions you need.
+      </p>
+    </div>
+
+    <div class="value-points">
+      <div>
+        <span>01</span>
+        <div>
+          <h3>Understand your requirements</h3>
+          <p>Discuss the site, project and connectivity requirements.</p>
+        </div>
+      </div>
+
+      <div>
+        <span>02</span>
+        <div>
+          <h3>Identify suitable solutions</h3>
+          <p>Explore the infrastructure services appropriate for your project.</p>
+        </div>
+      </div>
+
+      <div>
+        <span>03</span>
+        <div>
+          <h3>Discuss the next steps</h3>
+          <p>Get in touch to discuss project scope and quotation requirements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="services-cta">
+  <div class="container cta-layout">
+    <div>
+      <span class="section-kicker">START YOUR PROJECT</span>
+      <h2>Looking for the right connectivity solution?</h2>
+      <p>Tell us about your requirements and request a quotation.</p>
+    </div>
+
+    <a routerLink="/contact" class="cta-button"> Request a Quote <span>→</span> </a>
+  </div>
+</section>

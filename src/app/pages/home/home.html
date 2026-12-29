@@ -1,0 +1,245 @@
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="eyebrow"> NETWORK INFRASTRUCTURE & CONNECTIVITY </span>
+
+      <h1>
+        Building the
+        <span>connections</span>
+        that move business forward.
+      </h1>
+
+      <p>
+        Professional network infrastructure, structured cabling, fibre optics and security solutions
+        for residential and commercial environments.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/contact" class="primary-button"> Request a Quote <span>→</span> </a>
+
+        <a routerLink="/services" class="secondary-button"> Explore Services </a>
+      </div>
+
+      <div class="hero-caption">
+        <span class="caption-line"></span>
+        Reliable connectivity starts with the right infrastructure.
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-grid"></div>
+
+      <div class="visual-card main-visual-card">
+        <div class="visual-top">
+          <span class="visual-indicator"></span>
+          NETWORK INFRASTRUCTURE
+        </div>
+
+        <div class="network-art">
+          <div class="network-center">
+            <span>DO</span>
+          </div>
+
+          <div class="network-node node-one">⌁</div>
+          <div class="network-node node-two">◎</div>
+          <div class="network-node node-three">⌘</div>
+          <div class="network-node node-four">◉</div>
+
+          <div class="network-line line-one"></div>
+          <div class="network-line line-two"></div>
+          <div class="network-line line-three"></div>
+          <div class="network-line line-four"></div>
+        </div>
+
+        <div class="visual-bottom">
+          <div>
+            <strong>Connected.</strong>
+            <small>Designed for performance.</small>
+          </div>
+          <span class="visual-arrow">↗</span>
+        </div>
+      </div>
+
+      <div class="floating-label label-one">
+        <span class="label-icon">⌁</span>
+        <div>
+          <strong>Fibre Optics</strong>
+          <small>High-speed connectivity</small>
+        </div>
+      </div>
+
+      <div class="floating-label label-two">
+        <span class="label-icon">◉</span>
+        <div>
+          <strong>Network Solutions</strong>
+          <small>Built around your needs</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION STRIP -->
+<section class="intro-strip">
+  <div class="container intro-content">
+    <div>
+      <span class="section-kicker">CONNECTIVITY MATTERS</span>
+      <h2>Infrastructure that keeps you connected.</h2>
+    </div>
+
+    <p>
+      From structured cabling to fibre optic installations, we provide the infrastructure services
+      that support modern connected environments.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="section-kicker">WHAT WE DO</span>
+        <h2>Our services</h2>
+        <p>Practical infrastructure and connectivity services for your next project.</p>
+      </div>
+
+      <a routerLink="/services" class="text-link"> View all services <span>→</span> </a>
+    </div>
+
+    <div class="services-grid">
+      @for (service of services; track service.number) {
+        <article class="service-card">
+          <div class="service-card-top">
+            <span class="service-icon">{{ service.icon }}</span>
+            <span class="service-number">{{ service.number }}</span>
+          </div>
+
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+
+          <a routerLink="/services" class="service-link"> Learn more <span>↗</span> </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="strength-section">
+  <div class="container strength-layout">
+    <div class="strength-intro">
+      <span class="section-kicker">WHY DO NETWORKS</span>
+
+      <h2>The right foundation for your <span>connectivity.</span></h2>
+
+      <p>
+        Every network begins with the right infrastructure. Our services cover the essential
+        elements needed to create connected spaces.
+      </p>
+
+      <a routerLink="/contact" class="primary-button"> Discuss Your Project <span>→</span> </a>
+    </div>
+
+    <div class="strength-list">
+      @for (item of strengths; track item.number) {
+        <div class="strength-item">
+          <span class="strength-number">{{ item.number }}</span>
+
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+
+          <span class="strength-arrow">↗</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT SHOWCASE -->
+<section class="projects-section">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="section-kicker">OUR CAPABILITIES</span>
+        <h2>Infrastructure in focus.</h2>
+        <p>Explore the types of infrastructure solutions we provide.</p>
+      </div>
+
+      <a routerLink="/projects" class="text-link"> Explore projects <span>→</span> </a>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card project-large">
+        <div class="project-art cabling-art">
+          <div class="cable cable-one"></div>
+          <div class="cable cable-two"></div>
+          <div class="cable cable-three"></div>
+          <span class="project-art-label">01 / CABLING</span>
+        </div>
+
+        <div class="project-info">
+          <div>
+            <h3>Structured Cabling</h3>
+            <p>Organised network connectivity infrastructure</p>
+          </div>
+          <span>↗</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-art fibre-art">
+          <div class="fibre-glow"></div>
+          <span class="project-art-label">02 / FIBRE</span>
+        </div>
+
+        <div class="project-info">
+          <div>
+            <h3>Fibre Optics</h3>
+            <p>Fibre installation and splicing</p>
+          </div>
+          <span>↗</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-art network-artwork">
+          <div class="network-circle"></div>
+          <div class="network-circle circle-two"></div>
+          <span class="project-art-label">03 / NETWORKS</span>
+        </div>
+
+        <div class="project-info">
+          <div>
+            <h3>Network Infrastructure</h3>
+            <p>Connected environments</p>
+          </div>
+          <span>↗</span>
+        </div>
+      </article>
+    </div>
+
+    <p class="project-disclaimer">
+      Illustrative service categories. Actual project photographs and case studies can be added when
+      supplied by the company.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="contact-cta">
+  <div class="container cta-content">
+    <div>
+      <span class="section-kicker">LET'S GET CONNECTED</span>
+      <h2>Have a project in mind?</h2>
+      <p>
+        Tell us what you need. Get in touch to discuss your network infrastructure requirements.
+      </p>
+    </div>
+
+    <a routerLink="/contact" class="cta-button"> Request a Quote <span>→</span> </a>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+<header class="site-header">
+  <div class="container header-content">
+    <a routerLink="/" class="brand">
+      <span class="brand-icon">DO</span>
+      <span class="brand-name">DO NETWORKS</span>
+    </a>
+
+    <nav class="main-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        >Home</a
+      >
+      <a routerLink="/about" routerLinkActive="active">About Us</a>
+      <a routerLink="/services" routerLinkActive="active">Services</a>
+      <a routerLink="/projects" routerLinkActive="active">Projects</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    </nav>
+
+    <a routerLink="/contact" class="quote-button"> Request a Quote </a>
+  </div>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <div>
+      <h3>DO NETWORKS</h3>
+      <p>Professional network infrastructure and connectivity solutions.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a routerLink="/about">About Us</a>
+      <a routerLink="/services">Our Services</a>
+      <a routerLink="/projects">Projects</a>
+      <a routerLink="/contact">Contact</a>
+    </div>
+
+    <div>
+      <h4>Our Expertise</h4>
+      <p>Structured Cabling</p>
+      <p>Fibre Optics</p>
+      <p>CCTV Installation</p>
+      <p>Network Infrastructure</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">© 2026 DO Networks. All rights reserved.</div>
+</footer>
